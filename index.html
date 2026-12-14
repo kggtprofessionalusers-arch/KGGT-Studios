@@ -404,6 +404,40 @@ body.christmas .winter-event-shell{border-color:rgba(130,220,255,.35)}
 @media(max-width:460px){.winter-event-shell{padding:19px 14px}.winter-countdown{gap:4px}.winter-time-unit{padding:14px 3px;border-radius:12px}.winter-time-unit span{font-size:.5rem;letter-spacing:.08em}.winter-time-colon{font-size:1.1rem}.winter-spoiler-grid{gap:8px}.winter-spoiler{padding:13px;min-height:195px}.winter-spoiler strong{font-size:.78rem}.winter-tap{font-size:.52rem;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.winter-event-orb *,.winter-live-message,.winter-spoiler.revealed .winter-spoiler-secret{animation:none!important;transition:none!important}}
 
+
+
+/* The complete event content below the collab heading stays concealed until the tenth tap. */
+.winter-hidden-content{position:relative;isolation:isolate;border-radius:18px;}
+.winter-hidden-content.locked{min-height:520px;}
+.winter-hidden-content.locked > :not(.winter-lock-overlay){filter:blur(10px);opacity:.22;pointer-events:none;user-select:none;}
+.winter-lock-overlay{display:none;}
+.winter-hidden-content.locked .winter-lock-overlay{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:22px;border:1px solid rgba(143,220,255,.3);border-radius:18px;background:rgba(5,12,29,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+.winter-lock-card{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(420px,100%);padding:26px 22px;text-align:center;border:1px solid rgba(143,220,255,.4);border-radius:20px;background:linear-gradient(145deg,rgba(24,43,77,.94),rgba(7,15,34,.96));box-shadow:0 18px 60px rgba(0,0,0,.38),0 0 28px rgba(105,207,255,.12);color:#eef7ff;}
+.winter-lock-icon{font-size:2rem;color:#9ce7ff;text-shadow:0 0 18px rgba(143,220,255,.7);animation:lockPulse 1.8s ease-in-out infinite;}
+.winter-lock-card strong{font-size:.9rem;letter-spacing:.16em;}
+.winter-lock-card span:not(.winter-lock-icon){max-width:320px;color:#c5d8ee;font-size:.85rem;line-height:1.5;}
+.winter-lock-card small{color:#91e4ff;font-size:.68rem;font-weight:950;letter-spacing:.18em;}
+@keyframes lockPulse{50%{transform:scale(1.14);opacity:.7}}
+.winter-hidden-content.unlocked > :not(.winter-lock-overlay){filter:none;opacity:1;pointer-events:auto;user-select:auto;transition:filter .55s ease,opacity .55s ease;}
+.winter-hidden-content.unlocked .winter-lock-overlay{display:none;}
+
+/* Secret collab unlock: soft PowerPoint-style water ripple */
+.winter-event-copy h2.collab-secret-trigger{position:relative;display:inline-block;cursor:pointer;outline:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.winter-event-copy h2.collab-secret-trigger:focus-visible{filter:drop-shadow(0 0 10px rgba(145,223,255,.7))}
+.collab-ripple{position:absolute;left:var(--ripple-x,50%);top:var(--ripple-y,50%);width:12px;height:12px;border:2px solid rgba(157,231,255,.9);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(.2);animation:collabWaterRipple .95s ease-out forwards;box-shadow:0 0 12px rgba(105,207,255,.38)}
+@keyframes collabWaterRipple{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2);box-shadow:0 0 0 0 rgba(111,207,255,.35)}65%{opacity:.55}100%{opacity:0;transform:translate(-50%,-50%) scale(8);box-shadow:0 0 0 12px rgba(111,207,255,0)}}
+.collab-modal{position:fixed;inset:0;z-index:99999;display:none;place-items:center;padding:20px;background:rgba(3,8,22,.78);backdrop-filter:blur(9px)}
+.collab-modal.open{display:grid;animation:collabFadeIn .28s ease both}
+.collab-modal-card{position:relative;width:min(520px,100%);padding:34px 26px;text-align:center;color:#f3f8ff;border:1px solid rgba(142,220,255,.48);border-radius:24px;background:radial-gradient(ellipse at top,rgba(56,111,158,.45),transparent 62%),linear-gradient(145deg,#182849,#0b1429);box-shadow:0 25px 90px rgba(0,0,0,.55),0 0 35px rgba(105,207,255,.16);animation:collabPopIn .42s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.collab-modal-card:before,.collab-modal-card:after{content:"";position:absolute;left:50%;top:0;width:220px;height:220px;border:1px solid rgba(143,220,255,.22);border-radius:50%;transform:translate(-50%,-65%);pointer-events:none}
+.collab-modal-card:after{width:300px;height:300px;opacity:.55}
+.collab-modal-kicker{position:relative;color:#8fdfff;font-size:.68rem;font-weight:950;letter-spacing:.22em}
+.collab-modal-card h3{position:relative;margin:13px 0 10px;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1;letter-spacing:-.06em}
+.collab-modal-card p{position:relative;margin:0 auto 22px;max-width:390px;color:#c1d3eb;line-height:1.65}
+.collab-modal-close{position:relative;border:1px solid rgba(143,220,255,.45);border-radius:999px;padding:11px 22px;color:#08172c;background:linear-gradient(90deg,#9ce7ff,#c4f8df);font-weight:950;letter-spacing:.1em;cursor:pointer}
+@keyframes collabFadeIn{from{opacity:0}to{opacity:1}}@keyframes collabPopIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.collab-ripple,.collab-modal.open,.collab-modal-card{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -459,12 +493,16 @@ body.christmas .winter-event-shell{border-color:rgba(130,220,255,.35)}
     <div class="winter-event-heading">
       <div class="winter-event-copy">
         <div class="winter-event-kicker">A NEW CHAPTER IS ALMOST HERE</div>
-        <h2>SMALL HANDS,<br><em>BIG COLLAB</em></h2>
+        <h2 class="collab-secret-trigger" id="collabSecretTrigger" role="button" tabindex="0" aria-label="Small Hands, Big Collab. Tap ten times to reveal the collaboration window.">SMALL HANDS,<br><em>BIG COLLAB</em></h2>
         <p>Something new is taking shape inside KGGT Studios. The countdown has begun. The details stay secret… for now.</p>
         <div class="winter-event-date">21 DECEMBER 2026 <b>·</b> 5:30 PM IST</div>
       </div>
       <div class="winter-event-orb" aria-hidden="true"><div class="winter-orbit winter-orbit-a"></div><div class="winter-orbit winter-orbit-b"></div><div class="winter-orb-core">KGGT<span>2026</span></div><div class="winter-orb-star">✦</div></div>
     </div>
+    <div class="winter-hidden-content locked" id="winterHiddenContent">
+      <div class="winter-lock-overlay" id="winterLockOverlay" aria-live="polite">
+        <div class="winter-lock-card"><span class="winter-lock-icon">✦</span><strong>CLASSIFIED COLLAB FILES</strong><span>Tap “SMALL HANDS, BIG COLLAB” 10 times to unlock everything.</span><small id="winterLockCount">0 / 10 CLICKS</small></div>
+      </div>
     <div class="winter-countdown" id="winterCountdown" aria-live="polite">
       <div class="winter-time-unit"><strong id="winterDays">--</strong><span>DAYS</span></div>
       <div class="winter-time-colon">:</div>
@@ -487,8 +525,19 @@ body.christmas .winter-event-shell{border-color:rgba(130,220,255,.35)}
     </div>
     <div class="winter-event-footer" id="winterEventFooter">KEEP THIS DATE SAVED · 21.12.2026 / 17:30 IST</div>
     <div class="winter-live-message" id="winterLiveMessage" hidden><span>✦ THE WAIT IS OVER ✦</span><strong>THE KGGT WINTER EVENT IS LIVE!</strong><p>Welcome to the next chapter of KGGT Studios.</p></div>
+    </div><!-- /winter-hidden-content -->
   </div>
 </section>
+
+
+<div class="collab-modal" id="collabModal" role="dialog" aria-modal="true" aria-labelledby="collabModalTitle" aria-hidden="true">
+  <div class="collab-modal-card">
+    <div class="collab-modal-kicker">✦ SECRET UNLOCKED · KGGT STUDIOS ✦</div>
+    <h3 id="collabModalTitle">THE COLLAB WINDOW</h3>
+    <p>You found the hidden door! A special collaboration is taking shape. Keep watching this space for the big reveal.</p>
+    <button class="collab-modal-close" id="collabModalClose" type="button">GOT IT</button>
+  </div>
+</div>
 
 <div class="halloween-banner"><strong>TRICK OR TREAT</strong><span>Enter if you dare · Create something magical</span></div>
 
@@ -1071,6 +1120,51 @@ body.christmas .winter-event-shell{border-color:rgba(130,220,255,.35)}
   }
   updateWinterCountdown();
   window.setInterval(updateWinterCountdown,1000);
+
+
+  // Secret collaboration: ten taps unlock the window once per page visit.
+  const collabTrigger = $("collabSecretTrigger");
+  const collabModal = $("collabModal");
+  const collabClose = $("collabModalClose");
+  let collabTapCount = 0;
+  let collabAlreadyUnlocked = false;
+  const winterHiddenContent = $("winterHiddenContent");
+  const winterLockCount = $("winterLockCount");
+  function closeCollabModal(){
+    if(!collabModal) return;
+    collabModal.classList.remove("open");
+    collabModal.setAttribute("aria-hidden","true");
+  }
+  function tapCollabHeading(event){
+    if(!collabTrigger || collabAlreadyUnlocked) return;
+    const rect=collabTrigger.getBoundingClientRect();
+    const x=event && typeof event.clientX==="number" ? event.clientX-rect.left : rect.width/2;
+    const y=event && typeof event.clientY==="number" ? event.clientY-rect.top : rect.height/2;
+    const ripple=document.createElement("span");
+    ripple.className="collab-ripple";
+    ripple.style.setProperty("--ripple-x",x+"px");
+    ripple.style.setProperty("--ripple-y",y+"px");
+    collabTrigger.appendChild(ripple);
+    ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
+    collabTapCount++;
+    if(winterLockCount) winterLockCount.textContent=collabTapCount+" / 10 CLICKS";
+    if(collabTapCount>=10){
+      collabAlreadyUnlocked=true;
+      if(winterHiddenContent){winterHiddenContent.classList.remove("locked");winterHiddenContent.classList.add("unlocked");}
+      collabModal.classList.add("open");
+      collabModal.setAttribute("aria-hidden","false");
+      if(collabClose) collabClose.focus();
+    }
+  }
+  if(collabTrigger){
+    collabTrigger.addEventListener("click",tapCollabHeading);
+    collabTrigger.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();tapCollabHeading(null);}
+    });
+  }
+  if(collabClose) collabClose.addEventListener("click",closeCollabModal);
+  if(collabModal) collabModal.addEventListener("click",event=>{if(event.target===collabModal)closeCollabModal();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCollabModal();});
 
   // Spoiler cards reveal their teaser on tap/click and can be closed again.
   document.querySelectorAll(".winter-spoiler").forEach(card=>{
